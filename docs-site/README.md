@@ -28,7 +28,7 @@ is the *only* site built from the repo):
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 ```
 
 The doc links point at the GitHub-rendered Markdown, so the page works regardless of
