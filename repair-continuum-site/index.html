@@ -11,6 +11,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ouroboros-dose.netlify.app/">
 <link rel="canonical" href="https://ouroboros-dose.netlify.app/">
+<meta property="og:image:alt" content="Investigator at Biopunk Lab wearing an on-body infusion pod, reservoir glowing green.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ouroboros — Continuous Monitoring &amp; On-Body Dosing">
+<meta name="twitter:description" content="A closed sense-and-dose loop worn on the body. A pre-registered N=1 self-experiment with open methods and data.">
+<meta name="twitter:image" content="https://ouroboros-dose.netlify.app/hero.png">
+<meta name="twitter:image:alt" content="Investigator at Biopunk Lab wearing an on-body infusion pod, reservoir glowing green.">
 <link rel="icon" type="image/svg+xml" href="ouroboros.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +33,7 @@
   --border-2:  #1F1F1F;
   --text:      #F5F5F5;
   --muted:     #888888;
-  --dim:       #5A5A5A;
+  --dim:       #808080;
   --green:     #39FF14;
   --green-soft:#86F567;
   --green-dim: #1E8410;
@@ -760,6 +766,21 @@ section { padding: clamp(70px, 9vw, 130px) 0; position: relative; }
 @media (prefers-reduced-motion: no-preference) {
   .loop__mark { animation: ringGlow 6s ease-in-out infinite; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .btn:hover,
+  .btn--primary:hover,
+  .btn:hover .btn__arrow { transform: none; }
+}
+
+.chart__axis { fill: var(--dim); }
 </style>
 </head>
 <body>
@@ -1021,7 +1042,7 @@ section { padding: clamp(70px, 9vw, 130px) 0; position: relative; }
         <div class="chart__title">FIG. 01  ·  PLASMA PK SIMULATION</div>
         <div class="chart__sub">Bolus vs continuous infusion · 96 hours</div>
 
-        <svg viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg" aria-label="PK simulation chart">
+        <svg viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plasma concentration over 96 hours. Orange daily bolus spikes rise and fall. The green continuous infusion rises once and stays flat.">
           <!-- Grid -->
           <g stroke="#2A2A2A" stroke-width="0.5">
             <line x1="50" y1="40"  x2="540" y2="40"/>
@@ -1031,7 +1052,7 @@ section { padding: clamp(70px, 9vw, 130px) 0; position: relative; }
             <line x1="50" y1="240" x2="540" y2="240"/>
           </g>
           <!-- Axis labels -->
-          <g font-family="JetBrains Mono, monospace" font-size="9" fill="#5A5A5A">
+          <g class="chart__axis" font-family="JetBrains Mono, monospace" font-size="9">
             <text x="42" y="44" text-anchor="end">80</text>
             <text x="42" y="94" text-anchor="end">60</text>
             <text x="42" y="144" text-anchor="end">40</text>
